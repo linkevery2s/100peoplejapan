@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# article: http://ogp.me/ns/article#">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>100人で見た日本</title>
+
+    <meta property="og:title" content="100人で見た日本">
+    <meta property="og:url" content="https://linkevery2s.github.io/100peoplejapan/">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://linkevery2s.github.io/100peoplejapan/images/ogp.png">
+
+    <meta name="description" content="統計データから見る、日本の姿。">
+    <meta name="author" content="Saito Hitoshi">
+    <meta name="keywords" content="統計, 100人, 日本">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="100人で見た日本">
+    <meta name="twitter:image" content="https://linkevery2s.github.io/100peoplejapan/images/ogp.png">
+
+    <link rel="apple-touch-icon" href="./images/apple-touch-icon.png">
+    <link rel="icon" href="./images/apple-touch-icon.png">
+    <link rel="manifest" href="./manifest.json">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+
+        body {
+            font-family:
+                "Noto Sans JP",
+                "Hiragino Kaku Gothic ProN",
+                "Yu Gothic",
+                sans-serif;
+        }
+    </style>
+
+    <!-- Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./service-worker.js')
+                .then(function () {
+                    console.log('Service Worker Registered');
+                });
+        }
+    </script>
+
+    <script type="module">
+
+        // ==============================
+        // カテゴリメニュー
+        // ==============================
+        const categoryCards = document.querySelectorAll(".category-card");
+
+        categoryCards.forEach((card) => {
+            card.addEventListener("click", () => {
+                const category = card.dataset.category;
+
+                categoryCards.forEach((item) => {
+                    item.classList.remove("ring-4", "ring-offset-2", "ring-teal-500");
+                });
+
+                card.classList.add("ring-4", "ring-offset-2", "ring-teal-500");
+
+                console.log("選択カテゴリ:", category);
+            });
+        });
+
+
+        // ==============================
+        // モーダル
+        // ==============================
+        const modalOpenButtons = document.querySelectorAll("[data-modal-open]");
+        const modalCloseButtons = document.querySelectorAll("[data-modal-close]");
+
+        let activeModal = null;
+        let previousFocus = null;
+
+        // モーダルを開く
+        modalOpenButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                const modalId = button.dataset.modalOpen;
+                const modal = document.getElementById(modalId);
+
+                if (!modal) return;
+
+                previousFocus = button;
+                activeModal = modal;
+
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+
+                document.body.style.overflow = "hidden";
+
+                const closeButton = modal.querySelector("[data-modal-close]");
+                closeButton?.focus();
+            });
+        });
+
+        // 閉じるボタン
+        modalCloseButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                closeModal();
+            });
+        });
+
+        // 背景クリックで閉じる
+        document.querySelectorAll('[role="dialog"]').forEach((modal) => {
+            modal.addEventListener("click", (event) => {
+                if (event.target === modal) {
+                    closeModal();
+                }
+            });
+        });
+
+        // Escapeキーで閉じる
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && activeModal) {
+                closeModal();
+            }
+        });
+
+        // モーダルを閉じる
+        function closeModal() {
+            if (!activeModal) return;
+
+            activeModal.classList.add("hidden");
+            activeModal.classList.remove("flex");
+
+            document.body.style.overflow = "";
+
+            previousFocus?.focus();
+
+            activeModal = null;
+            previousFocus = null;
+        }
+
+    </script>
+
+</head>
+
+<body class="bg-white text-gray-900">
+
+    <!-- App Layout -->
+    <div class="grid h-dvh grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden">
+
+        <!-- Header -->
+        <header class="border-b border-gray-200 bg-white z-10">
+
+            <div class="grid grid-cols-12 items-center px-4 py-3 md:px-6">
+
+                <!-- 4: 空白 -->
+                <div class="hidden md:block md:col-span-2 lg:col-span-4"></div>
+
+                <!-- 8: タイトル -->
+                <div class="col-span-12 md:col-span-8 lg:col-span-4 text-center">
+
+                    <div class="text-sm md:text-base font-semibold tracking-widest text-teal-700">
+                        100 PEOPLE JAPAN
+                    </div>
+
+                    <div class="text-xl md:text-2xl font-bold mt-1">
+                        100人で見た日本
+                    </div>
+
+                </div>
+
+                <!-- 4: 空白 -->
+                <div class="hidden md:block md:col-span-2 lg:col-span-4"></div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Main: Scrollable -->
+        <main id="main-content" class="min-h-0 overflow-y-auto overscroll-contain">
+
+            <section class="grid grid-cols-12 gap-4 px-4 py-6 md:px-6 md:py-8">
+
+                <!-- Introduction：全幅・中央配置 -->
+                <div class="col-span-12 mb-2 md:mb-4 text-center">
+                    <p class="mx-auto max-w-md text-gray-500 text-sm leading-relaxed md:text-base">
+                        気になるテーマを選んで、日本の姿を見てみよう。
+                    </p>
+                </div>
+
+                <!-- カテゴリメニュー：6カラム -->
+                <section class="col-span-12 lg:col-span-6">
+
+                    <!-- カテゴリメニュー -->
+                    <div class="grid grid-cols-3 gap-3 md:gap-6">
+
+                        <!-- 人口 -->
+                        <button type="button" data-category="人口"
+                            class="category-card flex min-h-[110px] flex-col items-center justify-center gap-3 rounded-3xl bg-sky-100 p-3 transition hover:bg-sky-200 hover:scale-105 active:scale-95 md:min-h-[190px] md:p-8">
+                            <i class="fa-solid fa-users text-2xl text-sky-700 md:text-5xl"></i>
+                            <span class="text-sm font-bold text-slate-800 md:text-xl">人口</span>
+                        </button>
+
+                        <!-- 労働 -->
+                        <button type="button" data-category="労働"
+                            class="category-card flex min-h-[110px] flex-col items-center justify-center gap-3 rounded-3xl bg-emerald-100 p-3 transition hover:bg-emerald-200 hover:scale-105 active:scale-95 md:min-h-[190px] md:p-8">
+                            <i class="fa-solid fa-briefcase text-2xl text-emerald-700 md:text-5xl"></i>
+                            <span class="text-sm font-bold text-slate-800 md:text-xl">労働</span>
+                        </button>
+
+                        <!-- 健康 -->
+                        <button type="button" data-category="健康"
+                            class="category-card flex min-h-[110px] flex-col items-center justify-center gap-3 rounded-3xl bg-rose-100 p-3 transition hover:bg-rose-200 hover:scale-105 active:scale-95 md:min-h-[190px] md:p-8">
+                            <i class="fa-solid fa-heart-pulse text-2xl text-rose-700 md:text-5xl"></i>
+                            <span class="text-sm font-bold text-slate-800 md:text-xl">健康</span>
+                        </button>
+
+                        <!-- 教育 -->
+                        <button type="button" data-category="教育"
+                            class="category-card flex min-h-[110px] flex-col items-center justify-center gap-3 rounded-3xl bg-amber-100 p-3 transition hover:bg-amber-200 hover:scale-105 active:scale-95 md:min-h-[190px] md:p-8">
+                            <i class="fa-solid fa-graduation-cap text-2xl text-amber-700 md:text-5xl"></i>
+                            <span class="text-sm font-bold text-slate-800 md:text-xl">教育</span>
+                        </button>
+
+                        <!-- 生活 -->
+                        <button type="button" data-category="生活"
+                            class="category-card flex min-h-[110px] flex-col items-center justify-center gap-3 rounded-3xl bg-violet-100 p-3 transition hover:bg-violet-200 hover:scale-105 active:scale-95 md:min-h-[190px] md:p-8">
+                            <i class="fa-solid fa-house text-2xl text-violet-700 md:text-5xl"></i>
+                            <span class="text-sm font-bold text-slate-800 md:text-xl">生活</span>
+                        </button>
+
+                        <!-- その他 -->
+                        <button type="button" data-category="その他"
+                            class="category-card flex min-h-[110px] flex-col items-center justify-center gap-3 rounded-3xl bg-slate-100 p-3 transition hover:bg-slate-200 hover:scale-105 active:scale-95 md:min-h-[190px] md:p-8">
+                            <i class="fa-solid fa-chart-pie text-2xl text-slate-700 md:text-5xl"></i>
+                            <span class="text-sm font-bold text-slate-800 md:text-xl">その他</span>
+                        </button>
+
+                    </div>
+                </section>
+
+                <!-- 可視化領域：6カラム -->
+                <section id="visualization-area" class="col-span-12 lg:col-span-6">
+
+                    <div
+                        class="flex min-h-[240px] items-center justify-center rounded-3xl border-2 border-dashed border-gray-200 bg-gray-50 p-6 md:min-h-[400px]">
+
+                        <div class="text-center text-gray-400">
+                            <i class="fa-solid fa-chart-pie text-4xl mb-4"></i>
+                            <p class="text-sm md:text-base">
+                                ここに統計データを可視化します。
+                            </p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+        </main>
+
+
+        <!-- Introduction modal -->
+        <div id="about-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4"
+            role="dialog" aria-modal="true" aria-labelledby="about-title">
+
+            <div
+                class="relative w-full max-w-lg max-h-[85dvh] overflow-y-auto rounded-3xl bg-white p-6 shadow-xl md:p-8">
+
+                <button type="button" data-modal-close
+                    class="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100"
+                    aria-label="閉じる">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+
+                <h2 id="about-title" class="mb-6 text-xl font-bold text-teal-700">
+                    100人で見た日本
+                </h2>
+
+                <div class="space-y-4 text-sm leading-relaxed text-gray-700 md:text-base">
+
+                    <p>
+                        日本の統計データを、100人のピクトグラムで表現するWebアプリです。
+                    </p>
+
+                    <p>
+                        人口、労働、健康、教育、生活など、さまざまな統計データを100人に置き換えることで、日本の姿を直感的に捉えることができます。
+                    </p>
+
+                    <p>
+                        数字や割合だけではイメージしにくい統計情報を、視覚的に理解するきっかけを提供します。
+                    </p>
+
+                    <p class="font-bold text-teal-700">
+                        100人に置き換えると、日本が少し見えてくる。
+                    </p>
+
+                    <p>
+                        統計データを通じて、日本の現在を身近に感じてみましょう。
+                    </p>
+
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- Manual modal -->
+        <div id="guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4"
+            role="dialog" aria-modal="true" aria-labelledby="guide-title">
+
+            <div
+                class="relative w-full max-w-lg max-h-[85dvh] overflow-y-auto rounded-3xl bg-white p-6 shadow-xl md:p-8">
+
+                <button type="button" data-modal-close
+                    class="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100"
+                    aria-label="閉じる">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+
+                <h2 id="guide-title" class="mb-6 text-xl font-bold text-teal-700">
+                    使い方
+                </h2>
+
+                <div class="space-y-6 text-sm leading-relaxed text-gray-700 md:text-base">
+
+                    <div>
+                        <h3 class="mb-2 font-bold">1. カテゴリを選ぶ</h3>
+                        <p>
+                            人口、労働、健康、教育、生活、その他のカテゴリから、気になるテーマを選びます。
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="mb-2 font-bold">2. 統計データを見る</h3>
+                        <p>
+                            選択したテーマに関する統計データが表示されます。数値を100人に置き換え、ピクトグラムで表現します。
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="mb-2 font-bold">3. ピクトグラムから日本を知る</h3>
+                        <p>
+                            100人の中で何人に該当するのかを視覚的に確認し、統計データから日本の姿を読み取ってみましょう。
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- Footer -->
+        <footer class="border-t border-gray-200 bg-white z-10">
+
+            <nav class="grid grid-cols-12 items-center px-4 py-2 md:px-6" aria-label="メインナビゲーション">
+
+                <!-- 4: 空白 -->
+                <div class="hidden md:block md:col-span-2 lg:col-span-4"></div>
+
+                <!-- 8: ナビゲーション -->
+                <div class="col-span-12 md:col-span-8 lg:col-span-4">
+
+                    <div class="grid grid-cols-8 items-center">
+
+                        <!-- はじめに -->
+                        <button type="button" data-modal-open="about-modal"
+                            class="col-span-3 flex flex-col items-center justify-center gap-1 py-2 text-gray-600 hover:text-teal-700 transition-colors">
+
+                            <i class="fa-solid fa-book-open text-lg" aria-hidden="true"></i>
+
+                            <span class="text-xs md:text-sm font-medium">
+                                はじめに
+                            </span>
+                        </button>
+
+                        <!-- ホーム：2 -->
+                        <a href="./"
+                            class="col-span-2 flex flex-col items-center justify-center gap-1 py-2 text-gray-600 hover:text-teal-900 transition-colors"
+                            aria-label="ホーム">
+
+                            <i class="fa-solid fa-house text-lg" aria-hidden="true"></i>
+
+                            <span class="text-xs md:text-sm font-medium">
+                                ホーム
+                            </span>
+
+                        </a>
+
+                        <!-- 使い方 -->
+                        <button type="button" data-modal-open="guide-modal"
+                            class="col-span-3 flex flex-col items-center justify-center gap-1 py-2 text-gray-600 hover:text-teal-700 transition-colors">
+
+                            <i class="fa-solid fa-circle-question text-lg" aria-hidden="true"></i>
+
+                            <span class="text-xs md:text-sm font-medium">
+                                使い方
+                            </span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- 4: 空白 -->
+                <div class="hidden md:block md:col-span-2 lg:col-span-4"></div>
+
+            </nav>
+
+        </footer>
+
+    </div>
+
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MPP84V2NHB"></script>
+
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+
+        gtag('js', new Date());
+        gtag('config', 'G-MPP84V2NHB');
+    </script>
+
+</body>
+
+</html>
