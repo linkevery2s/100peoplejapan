@@ -50,3 +50,72 @@ populationCard?.classList.add(
 );
 
 renderPopulation();
+
+
+
+// モーダルを開く
+let modalOpenButtons = document.querySelectorAll("[data-modal-open]");
+
+modalOpenButtons.forEach((button) => {
+
+    button.addEventListener("click", () => {
+
+        let modalId = button.dataset.modalOpen;
+        let modal = document.getElementById(modalId);
+
+        if (!modal) return;
+
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+
+    });
+
+});
+
+// モーダルを閉じる
+let modalCloseButtons = document.querySelectorAll("[data-modal-close]");
+
+modalCloseButtons.forEach((button) => {
+
+    button.addEventListener("click", () => {
+
+        let modal = button.closest('[role="dialog"]');
+
+        if (!modal) return;
+
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+
+    });
+
+});
+
+// 背景部分をクリックして閉じる
+let modals = document.querySelectorAll('[role="dialog"]');
+
+modals.forEach((modal) => {
+
+    modal.addEventListener("click", (event) => {
+
+        if (event.target === modal) {
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+    });
+
+});
+
+// Escキーで閉じる
+document.addEventListener("keydown", (event) => {
+
+    if (event.key === "Escape") {
+
+        modals.forEach((modal) => {
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        });
+
+    }
+
+});
