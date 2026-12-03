@@ -1,6 +1,32 @@
 import { renderPopulation } from "./population.js";
 import { renderLabor } from "./labor.js";
 
+
+// ピクトグラムの登場アニメーション
+let animatePictograms = () => {
+
+    let container = document.getElementById("pictogram-grid");
+
+    if (!container) return;
+
+    let pictograms = container.children;
+
+    Array.from(pictograms).forEach((pictogram, index) => {
+
+        pictogram.classList.remove("pictogram-pop");
+
+        pictogram.style.animationDelay = `${index * 20}ms`;
+
+        // アニメーションを再実行
+        void pictogram.offsetWidth;
+
+        pictogram.classList.add("pictogram-pop");
+
+    });
+
+};
+
+
 // カテゴリボタン
 let categoryCards = document.querySelectorAll(".category-card");
 
@@ -30,10 +56,12 @@ categoryCards.forEach((card) => {
         // カテゴリごとの描画
         if (category === "人口") {
             renderPopulation();
+            animatePictograms();
         }
 
         if (category === "労働") {
             renderLabor();
+            animatePictograms();
         }
 
     });
@@ -50,6 +78,7 @@ populationCard?.classList.add(
 );
 
 renderPopulation();
+animatePictograms();
 
 
 

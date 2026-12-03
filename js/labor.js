@@ -8,8 +8,14 @@ let laborData = {
     working: 55.4,
     notWorking: 44.6,
     colors: {
-        working: "#9B78B1",
-        notWorking: "#D9D9D9"
+        text: {
+            working: "#A47DBD",
+            notWorking: "#777777"
+        },
+        pictogram: {
+            working: "#9B78B1",
+            notWorking: "#D9D9D9"
+        }
     }
 };
 
@@ -30,26 +36,26 @@ export let renderLabor = () => {
 
     // 数値
     summary.innerHTML = `
-        <div>
-            <p class="text-sm font-medium" style="color:${laborData.colors.working}">
-                仕事についている人
-            </p>
-            <p class="text-2xl font-bold" style="color:${laborData.colors.working}">
-                ${laborData.working}<span class="text-sm">人</span>
-            </p>
-            <p class="text-xs text-gray-500">${laborData.working}%</p>
-        </div>
+    <div>
+        <p class="text-sm font-medium" style="color:${laborData.colors.text.working}">
+            仕事についている人
+        </p>
+        <p class="text-2xl font-bold" style="color:${laborData.colors.text.working}">
+            ${laborData.working}<span class="text-sm">人</span>
+        </p>
+        <p class="text-xs text-gray-500">${laborData.working}%</p>
+    </div>
 
-        <div class="text-right">
-            <p class="text-sm font-medium text-gray-500">
-                それ以外
-            </p>
-            <p class="text-2xl font-bold text-gray-500">
-                ${laborData.notWorking}<span class="text-sm">人</span>
-            </p>
-            <p class="text-xs text-gray-500">${laborData.notWorking}%</p>
-        </div>
-    `;
+    <div class="text-right">
+        <p class="text-sm font-medium" style="color:${laborData.colors.text.notWorking}">
+            それ以外
+        </p>
+        <p class="text-2xl font-bold" style="color:${laborData.colors.text.notWorking}">
+            ${laborData.notWorking}<span class="text-sm">人</span>
+        </p>
+        <p class="text-xs text-gray-500">${laborData.notWorking}%</p>
+    </div>
+`;
 
 
     // ピクトグラム
@@ -57,25 +63,25 @@ export let renderLabor = () => {
 
     // 仕事についている人：整数部分
     for (let i = 0; i < Math.floor(laborData.working); i++) {
-        html.push(createPerson(laborData.colors.working));
+        html.push(createPerson(laborData.colors.pictogram.working));
     }
 
-    // 端数部分：0.4人分
+    // 端数部分
     let fraction = laborData.working % 1;
 
     if (fraction > 0) {
         html.push(
             createFractionPerson(
                 fraction,
-                laborData.colors.working,
-                laborData.colors.notWorking
+                laborData.colors.pictogram.working,
+                laborData.colors.pictogram.notWorking
             )
         );
     }
 
     // それ以外：整数部分
     for (let i = 0; i < Math.floor(laborData.notWorking); i++) {
-        html.push(createPerson(laborData.colors.notWorking));
+        html.push(createPerson(laborData.colors.pictogram.notWorking));
     }
 
     container.innerHTML = html.join("");

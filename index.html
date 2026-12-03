@@ -47,6 +47,36 @@
                 "Yu Gothic",
                 sans-serif;
         }
+
+        /* ピクトグラムの登場アニメーション */
+        @keyframes pictogram-pop {
+            0% {
+                opacity: 0;
+                transform: translateY(12px) scale(0.7);
+            }
+
+            60% {
+                opacity: 1;
+                transform: translateY(-5px) scale(1.1);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .pictogram-pop {
+            animation: pictogram-pop 450ms ease-out both;
+        }
+
+        /* 動きを減らす設定のユーザーにはアニメーションを無効化 */
+        @media (prefers-reduced-motion: reduce) {
+            .pictogram-pop {
+                animation: none;
+            }
+        }
+
     </style>
 
     <!-- Service Worker -->
@@ -232,6 +262,8 @@
                 </h2>
 
                 <div class="space-y-4 text-sm leading-relaxed text-gray-700 md:text-base">
+
+                    <img src="./images/ogp.png" alt="100人で見た日本のイメージ画像" class="w-full h-auto rounded-xl">
 
                     <p>
                         日本の統計データを、100人のピクトグラムで表現するWebアプリです。

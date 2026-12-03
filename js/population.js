@@ -8,8 +8,14 @@ let populationData = {
     male: 48.7,
     female: 51.3,
     colors: {
-        male: "#3986C8",
-        female: "#D66A85"
+        text: {
+            male: "#3182ce",
+            female: "#d53f8c"
+        },
+        pictogram: {
+            male: "#3986C8",
+            female: "#D66A85"
+        }
     }
 };
 
@@ -28,40 +34,44 @@ export let renderPopulation = () => {
     title.textContent = "日本の人口構成";
     subtitle.textContent = "男女別の割合";
 
-    // 数値
-    summary.innerHTML = `
-        <div>
-            <p class="text-sm text-blue-600 font-medium">男性</p>
-            <p class="text-2xl font-bold text-blue-600">
-                ${populationData.male}<span class="text-sm">人</span>
-            </p>
-            <p class="text-xs text-gray-500">${populationData.male}%</p>
-        </div>
+// 数値
+summary.innerHTML = `
+    <div>
+        <p class="text-sm font-medium" style="color:${populationData.colors.text.male}">
+            男性
+        </p>
+        <p class="text-2xl font-bold" style="color:${populationData.colors.text.male}">
+            ${populationData.male}<span class="text-sm">人</span>
+        </p>
+        <p class="text-xs text-gray-500">${populationData.male}%</p>
+    </div>
 
-        <div class="text-right">
-            <p class="text-sm text-pink-600 font-medium">女性</p>
-            <p class="text-2xl font-bold text-pink-600">
-                ${populationData.female}<span class="text-sm">人</span>
-            </p>
-            <p class="text-xs text-gray-500">${populationData.female}%</p>
-        </div>
-    `;
+    <div class="text-right">
+        <p class="text-sm font-medium" style="color:${populationData.colors.text.female}">
+            女性
+        </p>
+        <p class="text-2xl font-bold" style="color:${populationData.colors.text.female}">
+            ${populationData.female}<span class="text-sm">人</span>
+        </p>
+        <p class="text-xs text-gray-500">${populationData.female}%</p>
+    </div>
+`;
 
     // ピクトグラム
     let html = [];
 
     for (let i = 0; i < Math.floor(populationData.male); i++) {
-        html.push(createPerson(populationData.colors.male));
+        html.push(createPerson(populationData.colors.pictogram.male));
     }
 
     html.push(
         createMixedPerson(
-            populationData.colors.male,
-            populationData.colors.female
+            populationData.colors.pictogram.male,
+            populationData.colors.pictogram.female
         )
     );
     for (let i = 0; i < Math.floor(populationData.female); i++) {
-        html.push(createPerson(populationData.colors.female));
+        html.push(createPerson(populationData.colors.pictogram.female));
     }
 
     container.innerHTML = html.join("");
