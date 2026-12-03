@@ -9,7 +9,7 @@ let laborData = {
     notWorking: 44.6,
     colors: {
         text: {
-            working: "#A47DBD",
+            working: "#7A5195",
             notWorking: "#777777"
         },
         pictogram: {

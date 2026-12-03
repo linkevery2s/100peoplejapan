@@ -9,8 +9,8 @@ let populationData = {
     female: 51.3,
     colors: {
         text: {
-            male: "#3182ce",
-            female: "#d53f8c"
+            male: "#0072B2",
+            female: "#D55E00"
         },
         pictogram: {
             male: "#3986C8",
