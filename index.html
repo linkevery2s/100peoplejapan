@@ -76,7 +76,6 @@
                 animation: none;
             }
         }
-
     </style>
 
     <!-- Service Worker -->
@@ -98,16 +97,18 @@
     <!-- App Layout -->
     <div class="grid h-dvh grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden">
 
+
+
         <!-- Header -->
         <header class="border-b border-gray-200 bg-white z-10">
 
             <div class="grid grid-cols-12 items-center px-4 py-3 md:px-6">
 
-                <!-- 4: 空白 -->
-                <div class="hidden md:block md:col-span-2 lg:col-span-4"></div>
+                <!-- 左側 -->
+                <div class="col-span-2 lg:col-span-4"></div>
 
-                <!-- 8: タイトル -->
-                <div class="col-span-12 md:col-span-8 lg:col-span-4 text-center">
+                <!-- タイトル -->
+                <div class="col-span-8 lg:col-span-4 text-center">
 
                     <div class="text-sm md:text-base font-semibold tracking-widest text-teal-700">
                         100 PEOPLE JAPAN
@@ -119,12 +120,23 @@
 
                 </div>
 
-                <!-- 4: 空白 -->
-                <div class="hidden md:block md:col-span-2 lg:col-span-4"></div>
+                <!-- 右側：更新情報 -->
+                <div class="col-span-2 lg:col-span-4 flex justify-end">
+
+                    <button type="button" data-modal-open="updates-modal" class="inline-flex items-center gap-2 px-2 py-2
+                       text-sm text-gray-600 hover:text-blue-600
+                       hover:bg-gray-100 rounded-lg" aria-label="更新情報を開く">
+                        <i class="fa-solid fa-bell" aria-hidden="true"></i>
+                        <span class="hidden md:inline">更新情報</span>
+                    </button>
+
+                </div>
 
             </div>
 
         </header>
+
+
 
 
         <!-- Main: Scrollable -->
@@ -344,6 +356,117 @@
 
             </div>
         </div>
+
+
+        <!-- 更新情報モーダル -->
+        <div id="updates-modal" class="fixed inset-0 z-50 hidden items-center justify-center
+       bg-black/50 p-4" role="dialog" aria-modal="true" aria-labelledby="updates-modal-title">
+            <div class="bg-white w-full max-w-lg rounded-xl shadow-xl
+         max-h-[85dvh] overflow-y-auto">
+
+                <!-- ヘッダー -->
+                <div class="flex items-center justify-between
+              px-6 py-4 border-b border-gray-200">
+
+                    <h2 id="updates-modal-title" class="text-lg font-bold text-gray-800">
+                        <i class="fa-solid fa-bell mr-2 text-blue-600" aria-hidden="true"></i>
+                        更新情報
+                    </h2>
+
+                </div>
+
+                <!-- 更新履歴 -->
+                <div class="px-6 py-5">
+
+                    <ol class="space-y-6">
+
+                        <!-- 更新情報 1 -->
+                        <li class="relative border-l-2 border-blue-200 pl-5">
+
+                            <div class="absolute -left-[7px] top-1
+                    w-3 h-3 bg-blue-500 rounded-full">
+                            </div>
+
+                            <time datetime="2026-12-05" class="text-sm text-gray-500">
+                                2026.12.05
+                            </time>
+
+                            <h3 class="mt-1 font-bold text-gray-800">
+                                その他カテゴリの追加
+                            </h3>
+
+                            <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+                                日本の1日の様子を統計データから
+                                可視化できるコンテンツを追加しました。
+                            </p>
+
+                        </li>
+
+                        <!-- 更新情報 2 -->
+                        <li class="relative border-l-2 border-gray-200 pl-5">
+
+                            <div class="absolute -left-[7px] top-1
+                    w-3 h-3 bg-gray-300 rounded-full">
+                            </div>
+
+                            <time datetime="2026-12-03" class="text-sm text-gray-500">
+                                2026.12.03
+                            </time>
+
+                            <h3 class="mt-1 font-bold text-gray-800">
+                                ピクトグラムのアニメーションを追加
+                            </h3>
+
+                            <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+                                ピクトグラムが一つずつ表示される
+                                アニメーションを追加しました。
+                            </p>
+
+                        </li>
+
+                        <!-- 更新情報 3 -->
+                        <li class="relative pl-5">
+
+                            <div class="absolute -left-[7px] top-1
+                    w-3 h-3 bg-gray-300 rounded-full">
+                            </div>
+
+                            <time datetime="2026-11-29" class="text-sm text-gray-500">
+                                2026.11.29
+                            </time>
+
+                            <h3 class="mt-1 font-bold text-gray-800">
+                                アプリ公開
+                            </h3>
+
+                            <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+                                「100人で見た日本」を公開しました。
+                            </p>
+
+                        </li>
+
+                    </ol>
+
+                </div>
+
+                <!-- フッター -->
+                <div class="px-6 py-4 border-t border-gray-200
+              flex justify-end">
+
+                    <button type="button" data-modal-close class="px-5 py-2 text-sm font-medium
+             text-gray-700 bg-gray-100
+             hover:bg-gray-200 rounded-lg
+             focus-visible:outline-none
+             focus-visible:ring-2
+             focus-visible:ring-blue-500">
+                        閉じる
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
 
 
         <!-- Footer -->

@@ -1,5 +1,6 @@
 import { renderPopulation } from "./population.js";
 import { renderLabor } from "./labor.js";
+import { renderHealth } from "./health.js";
 
 
 // ピクトグラムの登場アニメーション
@@ -59,10 +60,17 @@ categoryCards.forEach((card) => {
             animatePictograms();
         }
 
-        if (category === "労働") {
+        else if (category === "労働") {
             renderLabor();
             animatePictograms();
         }
+
+        else if (category === "健康") {
+            renderHealth();
+            animatePictograms();
+        }
+
+        else{}
 
     });
 

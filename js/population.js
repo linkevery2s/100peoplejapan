@@ -9,8 +9,8 @@ let populationData = {
     female: 51.3,
     colors: {
         text: {
-            male: "#0072B2",
-            female: "#D55E00"
+            male: "#3182ce",
+            female: "#d53f8c"
         },
         pictogram: {
             male: "#3986C8",
@@ -22,11 +22,11 @@ let populationData = {
 // 人口の描画
 export let renderPopulation = () => {
 
-    let title = document.getElementById("viz-title");
-    let subtitle = document.getElementById("viz-subtitle");
-    let summary = document.getElementById("viz-summary");
-    let container = document.getElementById("pictogram-grid");
-    let note = document.getElementById("viz-note");
+    const title = document.getElementById("viz-title");
+    const subtitle = document.getElementById("viz-subtitle");
+    const summary = document.getElementById("viz-summary");
+    const container = document.getElementById("pictogram-grid");
+    const note = document.getElementById("viz-note");
 
     if (!container) return;
 

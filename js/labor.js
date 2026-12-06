@@ -22,11 +22,11 @@ let laborData = {
 // 労働の描画
 export let renderLabor = () => {
 
-    let title = document.getElementById("viz-title");
-    let subtitle = document.getElementById("viz-subtitle");
-    let summary = document.getElementById("viz-summary");
-    let container = document.getElementById("pictogram-grid");
-    let note = document.getElementById("viz-note");
+    const title = document.getElementById("viz-title");
+    const subtitle = document.getElementById("viz-subtitle");
+    const summary = document.getElementById("viz-summary");
+    const container = document.getElementById("pictogram-grid");
+    const note = document.getElementById("viz-note");
 
     if (!container) return;
 
