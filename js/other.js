@@ -11,10 +11,8 @@ export const renderOther = () => {
     // 数値表示
     const summary = document.getElementById("viz-summary");
 
-    summary.className = "mb-4";
-
     summary.innerHTML = `
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid w-full grid-cols-2 gap-3">
 
             <div class="rounded-xl bg-sky-50 p-4">
                 <p class="text-sm font-medium text-sky-700">出生</p>
