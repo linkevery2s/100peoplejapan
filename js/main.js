@@ -1,6 +1,7 @@
 import { renderPopulation } from "./population.js";
 import { renderLabor } from "./labor.js";
 import { renderHealth } from "./health.js";
+import { renderLife } from "./life.js";
 import { renderOther } from "./other.js";
 
 // ピクトグラムの登場アニメーション
@@ -72,6 +73,11 @@ categoryCards.forEach((card) => {
 
         else if (category === "その他") {
             renderOther();
+        }
+
+        else if (category === "生活") {
+            renderLife();
+            animatePictograms();
         }
 
         else{}

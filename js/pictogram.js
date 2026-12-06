@@ -71,6 +71,8 @@ export const createMixedPerson = (maleColor, femaleColor) => {
 
 // 2色で割合を表現する人型ピクトグラム
 export const createFractionPerson = (fraction, color1, color2) => {
+    const gradientId = `fraction-gradient-${Math.random().toString(36).slice(2)}`;
+
     return `
         <svg
             viewBox="0 0 40 48"
@@ -79,31 +81,35 @@ export const createFractionPerson = (fraction, color1, color2) => {
             focusable="false"
         >
             <defs>
-                <clipPath id="fraction-left">
-                    <rect
-                        x="0"
-                        y="0"
-                        width="${40 * fraction}"
-                        height="48"
-                    />
-                </clipPath>
+                <linearGradient
+                    id="${gradientId}"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="0%"
+                >
+                    <stop offset="${fraction * 100}%" stop-color="${color1}" />
+                    <stop offset="${fraction * 100}%" stop-color="${color2}" />
+                    <stop offset="100%" stop-color="${color2}" />
+                </linearGradient>
             </defs>
 
-            <!-- 全体を2色目で描画 -->
-            <circle cx="20" cy="9" r="7" fill="${color2}" />
-            <path
-                d="M7 46 L7 32 C7 23 12 19 20 19 C28 19 33 23 33 32 L33 46 Z"
-                fill="${color2}"
+            <circle
+                cx="20"
+                cy="9"
+                r="7"
+                fill="url(#${gradientId})"
             />
 
-            <!-- 左側を1色目で重ねる -->
-            <g clip-path="url(#fraction-left)">
-                <circle cx="20" cy="9" r="7" fill="${color1}" />
-                <path
-                    d="M7 46 L7 32 C7 23 12 19 20 19 C28 19 33 23 33 32 L33 46 Z"
-                    fill="${color1}"
-                />
-            </g>
+            <path
+                d="M7 46
+                   L7 32
+                   C7 23 12 19 20 19
+                   C28 19 33 23 33 32
+                   L33 46 Z"
+                fill="url(#${gradientId})"
+            />
         </svg>
     `;
 };
+

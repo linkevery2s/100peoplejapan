@@ -1,7 +1,4 @@
-import {
-    createPerson,
-    createMixedPerson
-} from "./pictogram.js";
+import { createPerson, createMixedPerson } from "./pictogram.js";
 
 // 人口データ
 let populationData = {
@@ -34,8 +31,8 @@ export let renderPopulation = () => {
     title.textContent = "日本の人口構成";
     subtitle.textContent = "男女別の割合";
 
-// 数値
-summary.innerHTML = `
+    // 数値
+    summary.innerHTML = `
     <div>
         <p class="text-sm font-medium" style="color:${populationData.colors.text.male}">
             男性

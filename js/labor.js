@@ -1,7 +1,4 @@
-import {
-    createPerson,
-    createFractionPerson
-} from "./pictogram.js";
+import { createPerson, createFractionPerson } from "./pictogram.js";
 
 // 労働データ
 let laborData = {
