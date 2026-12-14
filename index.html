@@ -147,10 +147,10 @@
             <div class="grid grid-cols-12 gap-4 px-4 py-6 md:px-6 md:py-8">
 
                 <!-- 左側の余白 -->
-                <div class="hidden md:block md:col-span-3"></div>
+                <div class="hidden md:block md:col-span-1 lg:col-span-3"></div>
 
                 <!-- メインコンテンツ -->
-                <div class="col-span-12 bg-white md:col-span-6">
+                <div class="col-span-12 bg-white md:col-span-10 lg:col-span-6">
 
                     <div class="grid grid-cols-12 border-b border-gray-200">
 
@@ -189,9 +189,6 @@
 
                     </div>
 
-                    <!-- 右側の余白 -->
-                    <div class="hidden md:block md:col-span-3"></div>
-
                     <!-- 日本を知るタブ -->
                     <section id="visualization-tab" class="tab-panel col-span-12 pt-6" role="tabpanel">
 
@@ -210,9 +207,10 @@
 
                             <div class="grid grid-cols-12 gap-3">
 
+
                                 <!-- 人口 -->
                                 <button type="button" data-category="人口"
-                                    class="category-card col-span-4 aspect-video flex flex-col items-center justify-center gap-2 rounded-3xl bg-sky-100 p-3 transition hover:bg-sky-200 hover:scale-105 active:scale-95 md:p-4">
+                                    class="category-card col-span-4 aspect-square md:aspect-video flex flex-col items-center justify-center gap-2 rounded-3xl bg-sky-100 p-3 transition hover:bg-sky-200 hover:scale-105 active:scale-95 md:p-4">
 
                                     <i class="fa-solid fa-users text-2xl text-sky-700 md:text-3xl"></i>
                                     <span class="text-sm font-bold text-slate-800 md:text-base">人口</span>
@@ -221,7 +219,7 @@
 
                                 <!-- 労働 -->
                                 <button type="button" data-category="労働"
-                                    class="category-card col-span-4 aspect-video flex flex-col items-center justify-center gap-2 rounded-3xl bg-emerald-100 p-3 transition hover:bg-emerald-200 hover:scale-105 active:scale-95 md:p-4">
+                                    class="category-card col-span-4 aspect-square md:aspect-video flex flex-col items-center justify-center gap-2 rounded-3xl bg-emerald-100 p-3 transition hover:bg-emerald-200 hover:scale-105 active:scale-95 md:p-4">
 
                                     <i class="fa-solid fa-briefcase text-2xl text-emerald-700 md:text-3xl"></i>
                                     <span class="text-sm font-bold text-slate-800 md:text-base">労働</span>
@@ -230,7 +228,7 @@
 
                                 <!-- 健康 -->
                                 <button type="button" data-category="健康"
-                                    class="category-card col-span-4 aspect-video flex flex-col items-center justify-center gap-2 rounded-3xl bg-rose-100 p-3 transition hover:bg-rose-200 hover:scale-105 active:scale-95 md:p-4">
+                                    class="category-card col-span-4 aspect-square md:aspect-video flex flex-col items-center justify-center gap-2 rounded-3xl bg-rose-100 p-3 transition hover:bg-rose-200 hover:scale-105 active:scale-95 md:p-4">
 
                                     <i class="fa-solid fa-heart-pulse text-2xl text-rose-700 md:text-3xl"></i>
                                     <span class="text-sm font-bold text-slate-800 md:text-base">健康</span>
@@ -239,7 +237,7 @@
 
                                 <!-- 医療 -->
                                 <button type="button" data-category="医療"
-                                    class="category-card col-span-4 aspect-video flex flex-col items-center justify-center gap-2 rounded-3xl bg-amber-100 p-3 transition hover:bg-amber-200 hover:scale-105 active:scale-95 md:p-4">
+                                    class="category-card col-span-4 aspect-square md:aspect-video flex flex-col items-center justify-center gap-2 rounded-3xl bg-amber-100 p-3 transition hover:bg-amber-200 hover:scale-105 active:scale-95 md:p-4">
 
                                     <i class="fa-solid fa-stethoscope text-2xl text-amber-700 md:text-3xl"></i>
                                     <span class="text-sm font-bold text-slate-800 md:text-base">医療</span>
@@ -248,7 +246,7 @@
 
                                 <!-- 生活 -->
                                 <button type="button" data-category="生活"
-                                    class="category-card col-span-4 aspect-video flex flex-col items-center justify-center gap-2 rounded-3xl bg-violet-100 p-3 transition hover:bg-violet-200 hover:scale-105 active:scale-95 md:p-4">
+                                    class="category-card col-span-4 aspect-square md:aspect-video flex flex-col items-center justify-center gap-2 rounded-3xl bg-violet-100 p-3 transition hover:bg-violet-200 hover:scale-105 active:scale-95 md:p-4">
 
                                     <i class="fa-solid fa-house text-2xl text-violet-700 md:text-3xl"></i>
                                     <span class="text-sm font-bold text-slate-800 md:text-base">生活</span>
@@ -257,12 +255,13 @@
 
                                 <!-- その他 -->
                                 <button type="button" data-category="その他"
-                                    class="category-card col-span-4 aspect-video flex flex-col items-center justify-center gap-2 rounded-3xl bg-slate-100 p-3 transition hover:bg-slate-200 hover:scale-105 active:scale-95 md:p-4">
+                                    class="category-card col-span-4 aspect-square md:aspect-video flex flex-col items-center justify-center gap-2 rounded-3xl bg-slate-100 p-3 transition hover:bg-slate-200 hover:scale-105 active:scale-95 md:p-4">
 
                                     <i class="fa-solid fa-chart-pie text-2xl text-slate-700 md:text-3xl"></i>
                                     <span class="text-sm font-bold text-slate-800 md:text-base">その他</span>
 
                                 </button>
+
 
                             </div>
 
